@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laboratoire Detrez — version portrait iPhone</title>
+<style>
+:root{--navy:#071b3d;--navy2:#0d2b57;--gold:#c89a49;--ink:#0a2148;--muted:#536178;--paper:#fff;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#071b3d}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f3f5f8;color:var(--ink);padding-bottom:78px}
+header{position:sticky;top:0;z-index:20;background:rgba(7,27,61,.96);backdrop-filter:blur(12px);color:#fff;padding:max(12px,env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid rgba(255,255,255,.1)}
+.brand{font-weight:800;font-size:19px;line-height:1.15}.tag{margin-top:4px;color:#d3b06a;font-size:10px;letter-spacing:.13em;font-weight:700}
+main{max-width:480px;margin:0 auto}
+.section{min-height:calc(100dvh - 62px);padding:22px 18px 28px;background:#fff;border-bottom:10px solid #eef1f5}
+.section.navy{background:linear-gradient(180deg,#0d2b57,#071b3d 70%,#031329);color:#fff}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;margin:0;color:var(--ink);line-height:1.05}
+h1{font-size:39px}h2{font-size:34px}.navy h2{color:#fff}
+.lead{font-size:17px;line-height:1.55;color:#46546b;margin:18px 0 0}.navy .lead{color:#e7edf7}
+.goldline{width:62px;height:3px;background:var(--gold);margin:17px 0}
+.heroimg,.wideimg{width:100%;display:block;object-fit:cover;border-radius:16px;border:1px solid rgba(200,154,73,.75);box-shadow:0 12px 30px rgba(0,0,0,.14)}
+.heroimg{height:310px;margin-top:22px}.wideimg{height:220px;margin-top:18px}
+.pill{display:inline-block;margin-top:18px;padding:8px 12px;border:1px solid rgba(200,154,73,.65);border-radius:999px;color:#8c6422;font-weight:700;font-size:13px;background:#fffaf1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.feature{border:1px solid #e5e8ed;border-radius:15px;padding:15px 14px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.05)}.feature b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--ink);margin-bottom:6px}.feature p{margin:0;color:#526078;font-size:14px;line-height:1.42}
+.cards{display:grid;gap:14px;margin-top:18px}.card{overflow:hidden;border-radius:16px;background:#0b2852;border:1px solid rgba(200,154,73,.72);box-shadow:0 10px 24px rgba(0,0,0,.12)}.card img{display:block;width:100%;height:190px;object-fit:cover}.card .txt{padding:14px 16px 16px}.card h3{margin:0;color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:25px}.card p{margin:7px 0 0;color:#e6edf8;font-size:15px;line-height:1.45}
+.step{margin-top:16px;border:1px solid rgba(200,154,73,.7);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.055)}.step img{width:100%;height:210px;display:block;object-fit:cover}.step .txt{padding:13px 15px 16px}.step h3{margin:0;color:#d6a64d;font-size:22px}.step p{margin:7px 0 0;color:#e8edf6;font-size:15px;line-height:1.43}
+.contact{border-top:1px solid #e4e8ee;margin-top:20px;padding-top:18px;font-size:15px;line-height:1.55;color:#44536a}.contact strong{color:var(--ink)}
+.values{margin-top:18px;background:#071b3d;color:#fff;padding:18px;border-radius:16px;text-align:center;font-weight:800;letter-spacing:.09em;line-height:1.7;border:1px solid rgba(200,154,73,.72)}
+.fixednav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(3,14,32,.95);backdrop-filter:blur(14px);padding:8px 10px max(8px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;border-top:1px solid rgba(255,255,255,.12)}
+.fixednav a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;border:1px solid rgba(200,154,73,.7);font-size:13px;font-weight:800;background:rgba(255,255,255,.06)}
+.fixednav a.active{background:var(--gold);color:#071b3d}
+@media(min-width:700px){body{display:none}}
+</style>
+
+<style>
+/* Correction page 2 : afficher les 4 photos entièrement, sans recadrage */
+#p2 .wideimg{
+  height:auto !important;
+  aspect-ratio:auto !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  background:#ffffff;
+}
+</style>
+
+
+<style>
+/* Correction ciblée page 3 : carte "Amovible numérique" */
+#p3 .cards .card:nth-child(3) img{
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #17346a;
+  padding: 8px;
+}
+@media (max-width: 860px){
+  #p3 .cards .card:nth-child(3) img{
+    height: 260px !important;
+  }
+}
+</style>
+
+</head>
+<body>
+<header>
+  <div class="brand">Laboratoire Detrez</div>
+  <div class="tag">PROXIMITÉ • EXPERTISE • NUMÉRIQUE • QUALITÉ</div>
+</header>
+<main>
+<section class="section" id="p1">
+  <div class="eyebrow">Présentation</div>
+  <h1>Un partenaire local fiable pour vos travaux de prothèse</h1>
+  <div class="goldline"></div>
+  <div class="pill">Fixe • Amovible • Digital Denture</div>
+  <p class="lead">Laboratoire français de proximité, basé à Bazeilles, avec un interlocuteur direct pour vos cas techniques.</p>
+  <img class="heroimg" src="mobile-assets/p1_teeth.jpg" alt="Prothèse dentaire">
+</section>
+
+<section class="section" id="p2">
+  <div class="eyebrow">Notre approche</div>
+  <h2>Un laboratoire de proximité, pas un simple tarif</h2>
+  <div class="goldline"></div>
+  <p class="lead">Nous privilégions la relation praticien-laboratoire : écoute, suivi, disponibilité et cohérence technique entre le cabinet et le laboratoire.</p>
+  <div class="grid2">
+    <div class="feature"><b>Proximité</b><p>Un contact direct, un labo français, une relation simple avec vos équipes.</p></div>
+    <div class="feature"><b>Réactivité</b><p>Enlèvement, livraison et réponses rapides sur les cas urgents ou complexes.</p></div>
+    <div class="feature"><b>Expertise</b><p>Une vraie culture de l’amovible, du fixe et des flux numériques.</p></div>
+    <div class="feature"><b>Qualité</b><p>Une logique de contrôle et d’amélioration, pas seulement une logique de prix.</p></div>
+  </div>
+  <img class="wideimg" src="mobile-assets/p2_collage.jpg" alt="Travaux du laboratoire">
+</section>
+
+<section class="section navy" id="p3">
+  <div class="eyebrow">Nos solutions</div>
+  <h2>Une offre complète pour votre cabinet</h2>
+  <div class="goldline"></div>
+  <p class="lead">Un seul partenaire pour vos travaux courants, vos cas amovibles et vos dossiers numériques.</p>
+  <div class="cards">
+    <div class="card"><img src="mobile-assets/p3_fixed.jpg" alt="Prothèse fixe"><div class="txt"><h3>Prothèse fixe</h3><p>zircone, e.max, CCM, inlays, provisoires</p></div></div>
+    <div class="card"><img src="mobile-assets/p3_removable.jpg" alt="Prothèse amovible"><div class="txt"><h3>Prothèse amovible</h3><p>résines, stellites, réparations, rebasages</p></div></div>
+    <div class="card"><img src="mobile-assets/p3_digital.jpg" alt="Amovible numérique"><div class="txt"><h3>Amovible numérique</h3><p>conception, impression, usinage, try-in</p></div></div>
+  </div>
+</section>
+
+<section class="section navy" id="p4">
+  <div class="eyebrow">Digital Denture</div>
+  <h2>Simplifier sans dégrader l’exigence</h2>
+  <div class="goldline"></div>
+  <p class="lead">Une offre pensée pour les cabinets équipés ou non d’une caméra intra-orale.</p>
+  <div class="step"><img src="mobile-assets/p4_design.jpg" alt="Conception numérique"><div class="txt"><h3>1. Conception</h3><p>Montage numérique, bibliothèques dents, validation esthétique et fonctionnelle.</p></div></div>
+  <div class="step"><img src="mobile-assets/p4_production.jpg" alt="Production"><div class="txt"><h3>2. Production</h3><p>Impression 3D, usinage, try-in, double usinage selon indication.</p></div></div>
+  <div class="step"><img src="mobile-assets/p4_cases.jpg" alt="Cas utiles"><div class="txt"><h3>3. Cas utiles</h3><p>Complets, immédiates, duplicatas, châssis numériques.</p></div></div>
+  <p class="lead" style="font-size:15px">Une discussion de 15 minutes suffit pour identifier les cas où ce flux peut réellement vous faire gagner en lisibilité clinique.</p>
+</section>
+
+<section class="section" id="p5">
+  <div class="eyebrow">Prochaine étape</div>
+  <h2>Un échange court</h2>
+  <div class="goldline"></div>
+  <p class="lead">Je me permettrai de vous contacter dans les prochains jours afin de savoir si un bref rendez-vous, au cabinet ou par téléphone, pourrait vous être utile.</p>
+  <img class="wideimg" src="mobile-assets/p5_top.jpg" alt="Travail de prothèse">
+  <img class="wideimg" src="mobile-assets/p5_bottom.jpg" alt="Résultat prothétique" style="margin-top:10px">
+  <p class="lead" style="font-size:15px"><strong>Objectif du rendez-vous :</strong> comprendre vos besoins, vous présenter notre organisation et définir un premier cas test si cela a du sens pour votre cabinet.</p>
+  <div class="contact"><strong>Laboratoire Detrez</strong><br>01 rue des Laboureurs — 08140 Bazeilles<br>idetrez@orange.fr<br>06 80 10 86 72</div>
+  <div class="values">PROXIMITÉ<br>EXPERTISE<br>NUMÉRIQUE<br>QUALITÉ</div>
+</section>
+</main>
+<nav class="fixednav" aria-label="Navigation">
+  <a href="#p1" class="active">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a>
+</nav>
+<script>
+const secs=[...document.querySelectorAll('main section')];const links=[...document.querySelectorAll('.fixednav a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((a,j)=>a.classList.toggle('active',i===j));}})},{threshold:.35});secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
