@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Laboratoire Detrez;;;;
+FN:Laboratoire Detrez
+ORG:Laboratoire Detrez
+TEL;TYPE=WORK,VOICE:+33324267190
+TEL;TYPE=CELL,VOICE:+33680108672
+EMAIL;TYPE=INTERNET,WORK:idetrez@orange.fr
+ADR;TYPE=WORK:;;1 rue des Laboureurs;Bazeilles;;08140;France
+URL:https://jgmby2yskj-crypto.github.io/laboratoire-detrez/site/
+END:VCARD
