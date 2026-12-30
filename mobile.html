@@ -74,7 +74,7 @@ h1{font-size:39px}h2{font-size:34px}.navy h2{color:#fff}
 <header>
   <div class="brand">Laboratoire Detrez</div>
   <div class="tag">PROXIMITÉ • EXPERTISE • NUMÉRIQUE • QUALITÉ</div>
-<button type="button" class="detrez-contact-trigger" onclick="document.getElementById('detrez-contact').showModal()">Carte de visite digitale</button> <a class="detrez-contact-trigger" style="display:inline-block;text-decoration:none" href="site/realisations.html">Nos réalisations</a>
+<button type="button" class="detrez-contact-trigger" onclick="document.getElementById('detrez-contact').showModal()">Carte de visite digitale</button> <a class="detrez-contact-trigger" style="display:inline-block;text-decoration:none" href="#realisations">Nos réalisations</a>
 </header>
 <main>
 <section class="section" id="p1">
@@ -134,16 +134,18 @@ h1{font-size:39px}h2{font-size:34px}.navy h2{color:#fff}
   <div class="contact"><strong>Laboratoire Detrez</strong><br>01 rue des Laboureurs — 08140 Bazeilles<br>idetrez@orange.fr<br>06 80 10 86 72</div>
   <div class="values">PROXIMITÉ<br>EXPERTISE<br>NUMÉRIQUE<br>QUALITÉ</div>
 </section>
-</main>
+<section class="section" id="realisations" style="scroll-margin-top:125px"><div class="eyebrow">Portfolio</div><h2>Nos réalisations</h2><div class="goldline"></div><div id="detrez-gallery-content"><p>Chargement des réalisations…</p></div></section></main>
 <nav class="fixednav" aria-label="Navigation">
-  <a href="#p1" class="active">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a>
+  <a href="#p1" class="active">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#realisations" aria-label="Nos réalisations">6</a>
 </nav>
 <script>
 const secs=[...document.querySelectorAll('main section')];const links=[...document.querySelectorAll('.fixednav a')];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((a,j)=>a.classList.toggle('active',i===j));}})},{threshold:.35});secs.forEach(s=>io.observe(s));
 </script>
-<dialog id="detrez-contact" aria-labelledby="detrez-contact-title"><button type="button" class="close-contact" onclick="this.closest('dialog').close()" aria-label="Fermer">✕</button><h2 id="detrez-contact-title">Laboratoire Detrez</h2><p>Prothèse dentaire<br>1 rue des Laboureurs · 08140 Bazeilles</p><a href="contact.vcf" download="Laboratoire-Detrez.vcf">Enregistrer le contact</a><a href="tel:+33324267190">Fixe · 03 24 26 71 90</a><a href="tel:+33680108672">Mobile · 06 80 10 86 72</a><a href="mailto:idetrez@orange.fr">Envoyer un e-mail</a><a href="mailto:idetrez@orange.fr?subject=Demande%20de%20tarifs">Demander nos tarifs</a><a href="https://www.google.com/maps/search/?api=1&amp;query=1%20rue%20des%20Laboureurs%2008140%20Bazeilles" target="_blank" rel="noopener">Itinéraire GPS</a><a href="site/realisations.html">Nos réalisations</a><a href="site/">Site internet</a><button type="button" class="share-contact" id="detrez-share">Partager la carte digitale</button><p id="detrez-share-status" role="status"></p></dialog><script>
+<dialog id="detrez-contact" aria-labelledby="detrez-contact-title"><button type="button" class="close-contact" onclick="this.closest('dialog').close()" aria-label="Fermer">✕</button><h2 id="detrez-contact-title">Laboratoire Detrez</h2><p>Prothèse dentaire<br>1 rue des Laboureurs · 08140 Bazeilles</p><a href="contact.vcf" download="Laboratoire-Detrez.vcf">Enregistrer le contact</a><a href="tel:+33324267190">Fixe · 03 24 26 71 90</a><a href="tel:+33680108672">Mobile · 06 80 10 86 72</a><a href="mailto:idetrez@orange.fr">Envoyer un e-mail</a><a href="mailto:idetrez@orange.fr?subject=Demande%20de%20tarifs">Demander nos tarifs</a><a href="https://www.google.com/maps/search/?api=1&amp;query=1%20rue%20des%20Laboureurs%2008140%20Bazeilles" target="_blank" rel="noopener">Itinéraire GPS</a><a href="#realisations">Nos réalisations</a><a href="site/">Site internet</a><button type="button" class="share-contact" id="detrez-share">Partager la carte digitale</button><p id="detrez-share-status" role="status"></p></dialog><script>
 document.getElementById('detrez-share').addEventListener('click',async()=>{const url=new URL('./',location.href).href;try{if(navigator.share){await navigator.share({title:'Laboratoire Detrez',url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);document.getElementById('detrez-share-status').textContent='Lien copié.';}else{document.getElementById('detrez-share-status').textContent=url;}}catch(e){if(e.name!=='AbortError')document.getElementById('detrez-share-status').textContent=url;}});
 </script>
-</body>
+<script>async function detrezGallery(){const r=await fetch('site/realisations.html');if(!r.ok)throw Error('Galerie indisponible');const doc=new DOMParser().parseFromString(await r.text(),'text/html');return [...doc.querySelectorAll('.work-card')].map(c=>({src:c.querySelector('img').getAttribute('src'),title:c.querySelector('h3').textContent,group:c.dataset.group,description:c.querySelector('.work-body p')?.textContent||''}));}
+detrezGallery().then(items=>{const root=document.getElementById('detrez-gallery-content');root.replaceChildren();let group='';for(const item of items){if(item.group!==group){group=item.group;const h=document.createElement('h3');h.textContent=group;h.style.cssText='margin:28px 0 12px;color:#071b3d';root.append(h)}const f=document.createElement('figure');f.style.cssText='margin:0 0 24px';const img=document.createElement('img');img.src=item.src;img.alt=item.title;img.loading='lazy';img.style.cssText='width:100%;height:auto;border-radius:12px;border:1px solid #c89a49';const cap=document.createElement('figcaption');cap.style.cssText='padding:10px 0;color:#071b3d';const b=document.createElement('strong');b.textContent=item.title;const p=document.createElement('p');p.textContent=item.description;cap.append(b,p);f.append(img,cap);root.append(f)}}).catch(()=>{document.getElementById('detrez-gallery-content').innerHTML='<a href="site/realisations.html">Ouvrir les réalisations</a>'});document.querySelector('#detrez-contact a[href="#realisations"]')?.addEventListener('click',()=>document.getElementById('detrez-contact').close());
+</script></body>
 </html>
