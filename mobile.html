@@ -142,8 +142,19 @@ h1{font-size:39px}h2{font-size:34px}.navy h2{color:#fff}
 const secs=[...document.querySelectorAll('main section')];const links=[...document.querySelectorAll('.fixednav a')];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((a,j)=>a.classList.toggle('active',i===j));}})},{threshold:.35});secs.forEach(s=>io.observe(s));
 </script>
-<dialog id="detrez-contact" aria-labelledby="detrez-contact-title"><button type="button" class="close-contact" onclick="this.closest('dialog').close()" aria-label="Fermer">✕</button><h2 id="detrez-contact-title">Laboratoire Detrez</h2><p>Prothèse dentaire<br>1 rue des Laboureurs · 08140 Bazeilles</p><a href="contact.vcf" download="Laboratoire-Detrez.vcf">Enregistrer le contact</a><a href="tel:+33324267190">Fixe · 03 24 26 71 90</a><a href="tel:+33680108672">Mobile · 06 80 10 86 72</a><a href="mailto:idetrez@orange.fr">Envoyer un e-mail</a><a href="mailto:idetrez@orange.fr?subject=Demande%20de%20tarifs">Demander nos tarifs</a><a href="https://www.google.com/maps/search/?api=1&amp;query=1%20rue%20des%20Laboureurs%2008140%20Bazeilles" target="_blank" rel="noopener">Itinéraire GPS</a><a href="site/">Site internet</a><button type="button" class="share-contact" id="detrez-share">Partager la carte digitale</button><p id="detrez-share-status" role="status"></p></dialog><script>
+<dialog id="detrez-contact" aria-labelledby="detrez-contact-title"><button type="button" class="close-contact" onclick="this.closest('dialog').close()" aria-label="Fermer">✕</button><h2 id="detrez-contact-title">Laboratoire Detrez</h2><p>Prothèse dentaire<br>1 rue des Laboureurs · 08140 Bazeilles</p><a id="detrez-save-contact" href="contact.vcf" download="Laboratoire-Detrez.vcf">Enregistrer le contact</a><div id="detrez-android-fallback" hidden><p style="font-size:13px;margin:6px 0">Si la fiche Contacts ne s’ouvre pas, utilisez le fichier de contact ou le numéro de téléphone.</p><a href="contact.vcf" download="Laboratoire-Detrez.vcf">Importer le fichier contact (.vcf)</a></div><a href="tel:+33324267190">Fixe · 03 24 26 71 90</a><a href="tel:+33680108672">Mobile · 06 80 10 86 72</a><a href="mailto:idetrez@orange.fr">Envoyer un e-mail</a><a href="mailto:idetrez@orange.fr?subject=Demande%20de%20tarifs">Demander nos tarifs</a><a href="https://www.google.com/maps/search/?api=1&amp;query=1%20rue%20des%20Laboureurs%2008140%20Bazeilles" target="_blank" rel="noopener">Itinéraire GPS</a><a href="site/">Site internet</a><button type="button" class="share-contact" id="detrez-share">Partager la carte digitale</button><p id="detrez-share-status" role="status"></p></dialog><script>
 document.getElementById('detrez-share').addEventListener('click',async()=>{const url=new URL('./',location.href).href;try{if(navigator.share){await navigator.share({title:'Laboratoire Detrez',url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);document.getElementById('detrez-share-status').textContent='Lien copié.';}else{document.getElementById('detrez-share-status').textContent=url;}}catch(e){if(e.name!=='AbortError')document.getElementById('detrez-share-status').textContent=url;}});
+</script>
+<script>
+if (/Android/i.test(navigator.userAgent)) {
+ const save=document.getElementById('detrez-save-contact');
+ const fallback=document.getElementById('detrez-android-fallback');
+ const fields={name:'Laboratoire Detrez',company:'Laboratoire Detrez',phone:'+33324267190',secondary_phone:'+33680108672',email:'idetrez@orange.fr',postal:'1 rue des Laboureurs, 08140 Bazeilles, France'};
+ const extras=Object.entries(fields).map(([k,v])=>'S.'+k+'='+encodeURIComponent(v)+';').join('');
+ save.removeAttribute('download');
+ save.href='intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;'+extras+'end';
+ save.addEventListener('click',()=>{fallback.hidden=false;});
+}
 </script>
 </body>
 </html>
