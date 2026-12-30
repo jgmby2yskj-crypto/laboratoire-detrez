@@ -60,11 +60,21 @@ h1{font-size:39px}h2{font-size:34px}.navy h2{color:#fff}
 }
 </style>
 
+<style id="detrez-contact-style">
+.detrez-contact-trigger{background:#c89a49!important;color:#071b3d!important;border:0;border-radius:10px;padding:8px 12px;font:700 14px Arial;cursor:pointer}
+#detrez-contact{width:min(92vw,440px);max-height:85vh;overflow:auto;border:1px solid #c89a49;border-radius:18px;background:#fff;color:#071b3d;padding:22px;font:16px/1.5 Arial;box-shadow:0 12px 50px #0006}
+#detrez-contact::backdrop{background:#071b3dbb}
+#detrez-contact h2{font:700 25px Georgia;margin:8px 0;color:#071b3d}
+#detrez-contact a,#detrez-contact .share-contact{display:block;text-align:center;background:#071b3d;color:#fff;text-decoration:none;border:1px solid #c89a49;border-radius:9px;padding:11px;margin:8px 0;width:100%;height:auto;font:700 15px Arial;cursor:pointer}
+#detrez-contact a:first-of-type{background:#c89a49;color:#071b3d}
+#detrez-contact .close-contact{float:right;background:#eee;color:#071b3d;border:0;border-radius:8px;padding:7px;cursor:pointer}
+</style>
 </head>
 <body>
 <header>
   <div class="brand">Laboratoire Detrez</div>
   <div class="tag">PROXIMITÉ • EXPERTISE • NUMÉRIQUE • QUALITÉ</div>
+<button type="button" class="detrez-contact-trigger" onclick="document.getElementById('detrez-contact').showModal()">Carte de visite digitale</button>
 </header>
 <main>
 <section class="section" id="p1">
@@ -131,6 +141,9 @@ h1{font-size:39px}h2{font-size:34px}.navy h2{color:#fff}
 <script>
 const secs=[...document.querySelectorAll('main section')];const links=[...document.querySelectorAll('.fixednav a')];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((a,j)=>a.classList.toggle('active',i===j));}})},{threshold:.35});secs.forEach(s=>io.observe(s));
+</script>
+<dialog id="detrez-contact" aria-labelledby="detrez-contact-title"><button type="button" class="close-contact" onclick="this.closest('dialog').close()" aria-label="Fermer">✕</button><h2 id="detrez-contact-title">Laboratoire Detrez</h2><p>Prothèse dentaire<br>1 rue des Laboureurs · 08140 Bazeilles</p><a href="contact.vcf" download="Laboratoire-Detrez.vcf">Enregistrer le contact</a><a href="tel:+33324267190">Fixe · 03 24 26 71 90</a><a href="tel:+33680108672">Mobile · 06 80 10 86 72</a><a href="mailto:idetrez@orange.fr">Envoyer un e-mail</a><a href="mailto:idetrez@orange.fr?subject=Demande%20de%20tarifs">Demander nos tarifs</a><a href="https://www.google.com/maps/search/?api=1&amp;query=1%20rue%20des%20Laboureurs%2008140%20Bazeilles" target="_blank" rel="noopener">Itinéraire GPS</a><a href="site/">Site internet</a><button type="button" class="share-contact" id="detrez-share">Partager la carte digitale</button><p id="detrez-share-status" role="status"></p></dialog><script>
+document.getElementById('detrez-share').addEventListener('click',async()=>{const url=new URL('./',location.href).href;try{if(navigator.share){await navigator.share({title:'Laboratoire Detrez',url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);document.getElementById('detrez-share-status').textContent='Lien copié.';}else{document.getElementById('detrez-share-status').textContent=url;}}catch(e){if(e.name!=='AbortError')document.getElementById('detrez-share-status').textContent=url;}});
 </script>
 </body>
 </html>
