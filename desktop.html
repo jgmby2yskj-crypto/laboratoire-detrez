@@ -177,7 +177,7 @@
 #detrez-contact a:first-of-type{background:#c89a49;color:#071b3d}
 #detrez-contact .close-contact{float:right;background:#eee;color:#071b3d;border:0;border-radius:8px;padding:7px;cursor:pointer}
 </style>
-</head>
+<style>.book img{object-fit:contain!important;background:#071b3d}</style></head>
 <body>
 <div class="app">
   <header class="topbar">
@@ -363,9 +363,9 @@
     startX = startY = null;
   });
 
-  async function detrezGallery(){const r=await fetch('site/realisations.html');if(!r.ok)throw Error('Galerie indisponible');const doc=new DOMParser().parseFromString(await r.text(),'text/html');return [...doc.querySelectorAll('.work-card')].map(c=>({src:c.querySelector('img').getAttribute('src'),title:c.querySelector('h3').textContent,group:c.dataset.group,description:c.querySelector('.work-body p')?.textContent||''}));}
-  const galleryReady=detrezGallery().then(items=>{for(const item of items){const i=slides.length;slides.push(item.src);galleryTitles.push(item.group+' · '+item.title);const d=document.createElement('button');d.className='dot';d.title=item.title;d.addEventListener('click',()=>go(i));dotsWrap.append(d)}updateUI()}).catch(()=>{});
-  document.querySelectorAll('a[href="#realisations"]').forEach(a=>a.addEventListener('click',async e=>{e.preventDefault();document.getElementById('detrez-contact')?.close();await galleryReady;if(slides.length>5)go(5);else location.href='site/realisations.html'}));
+  async function detrezGallery(){const r=await fetch(new URL('site/realisations.html',location.href),{cache:'no-store'});if(!r.ok)throw Error('Galerie indisponible');const doc=new DOMParser().parseFromString(await r.text(),'text/html');return [...doc.querySelectorAll('article[data-group]')].map(c=>({src:c.querySelector('img')?.getAttribute('src'),title:c.querySelector('h3')?.textContent||'Réalisation',group:c.dataset.group,description:c.querySelector('.work-body p')?.textContent||''}));}
+  const galleryReady=detrezGallery().then(items=>{for(const item of items){const i=slides.length;if(!item.src)continue;slides.push(item.src);galleryTitles.push(item.group+' · '+item.title);const d=document.createElement('button');d.className='dot';d.title=item.title;d.addEventListener('click',()=>go(i));dotsWrap.append(d)}updateUI()}).catch(err=>{console.error(err);counter.textContent='Galerie indisponible — actualiser la page';});
+  document.addEventListener('click',async e=>{const a=e.target.closest('a[href="#realisations"]');if(!a)return;e.preventDefault();document.getElementById('detrez-contact')?.close();await galleryReady;if(slides.length>5)go(5);else counter.textContent='Galerie indisponible — actualiser la page';});
   dotsWrap.style.cssText+=';max-width:35vw;overflow:auto;justify-content:flex-start';
   updateUI();
   applyZoom();
