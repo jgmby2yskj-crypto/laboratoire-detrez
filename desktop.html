@@ -186,7 +186,7 @@
       <span>Version Luxe · animation plus rapide et plus premium · pages inchangées</span>
     </div>
     <div class="controls">
-<button type="button" class="detrez-contact-trigger" onclick="document.getElementById('detrez-contact').showModal()">Carte de visite digitale</button> <a class="detrez-contact-trigger" style="display:inline-block;text-decoration:none" href="site/realisations.html">Nos réalisations</a>
+<button type="button" class="detrez-contact-trigger" onclick="document.getElementById('detrez-contact').showModal()">Carte de visite digitale</button> <a class="detrez-contact-trigger" style="display:inline-block;text-decoration:none" href="#realisations">Nos réalisations</a>
       <button id="zoomOut" title="Dézoomer">−</button>
       <button id="zoomReset" title="Zoom normal">100 %</button>
       <button id="zoomIn" title="Zoomer">+</button>
@@ -236,6 +236,7 @@
   const zoomResetBtn = document.getElementById('zoomReset');
   const fullscreenBtn = document.getElementById('fullscreen');
 
+  const galleryTitles = [];
   let index = 0;
   let busy = false;
   let zoom = 1;
@@ -255,6 +256,7 @@
 
   function updateUI() {
     counter.textContent = `Page ${index + 1} / ${slides.length}`;
+    document.querySelector('.hint').textContent = index >= 5 ? (galleryTitles[index-5] || 'Nos réalisations') : '← → pour tourner les pages · double-clic pour zoomer · F pour plein écran';
     prevBtn.disabled = busy || index === 0;
     nextBtn.disabled = busy || index === slides.length - 1;
     [...dotsWrap.children].forEach((d, i) => d.classList.toggle('active', i === index));
@@ -361,11 +363,15 @@
     startX = startY = null;
   });
 
+  async function detrezGallery(){const r=await fetch('site/realisations.html');if(!r.ok)throw Error('Galerie indisponible');const doc=new DOMParser().parseFromString(await r.text(),'text/html');return [...doc.querySelectorAll('.work-card')].map(c=>({src:c.querySelector('img').getAttribute('src'),title:c.querySelector('h3').textContent,group:c.dataset.group,description:c.querySelector('.work-body p')?.textContent||''}));}
+  const galleryReady=detrezGallery().then(items=>{for(const item of items){const i=slides.length;slides.push(item.src);galleryTitles.push(item.group+' · '+item.title);const d=document.createElement('button');d.className='dot';d.title=item.title;d.addEventListener('click',()=>go(i));dotsWrap.append(d)}updateUI()}).catch(()=>{});
+  document.querySelectorAll('a[href="#realisations"]').forEach(a=>a.addEventListener('click',async e=>{e.preventDefault();document.getElementById('detrez-contact')?.close();await galleryReady;if(slides.length>5)go(5);else location.href='site/realisations.html'}));
+  dotsWrap.style.cssText+=';max-width:35vw;overflow:auto;justify-content:flex-start';
   updateUI();
   applyZoom();
 })();
 </script>
-<dialog id="detrez-contact" aria-labelledby="detrez-contact-title"><button type="button" class="close-contact" onclick="this.closest('dialog').close()" aria-label="Fermer">✕</button><h2 id="detrez-contact-title">Laboratoire Detrez</h2><p>Prothèse dentaire<br>1 rue des Laboureurs · 08140 Bazeilles</p><a href="contact.vcf" download="Laboratoire-Detrez.vcf">Enregistrer le contact</a><a href="tel:+33324267190">Fixe · 03 24 26 71 90</a><a href="tel:+33680108672">Mobile · 06 80 10 86 72</a><a href="mailto:idetrez@orange.fr">Envoyer un e-mail</a><a href="mailto:idetrez@orange.fr?subject=Demande%20de%20tarifs">Demander nos tarifs</a><a href="https://www.google.com/maps/search/?api=1&amp;query=1%20rue%20des%20Laboureurs%2008140%20Bazeilles" target="_blank" rel="noopener">Itinéraire GPS</a><a href="site/realisations.html">Nos réalisations</a><a href="site/">Site internet</a><button type="button" class="share-contact" id="detrez-share">Partager la carte digitale</button><p id="detrez-share-status" role="status"></p></dialog><script>
+<dialog id="detrez-contact" aria-labelledby="detrez-contact-title"><button type="button" class="close-contact" onclick="this.closest('dialog').close()" aria-label="Fermer">✕</button><h2 id="detrez-contact-title">Laboratoire Detrez</h2><p>Prothèse dentaire<br>1 rue des Laboureurs · 08140 Bazeilles</p><a href="contact.vcf" download="Laboratoire-Detrez.vcf">Enregistrer le contact</a><a href="tel:+33324267190">Fixe · 03 24 26 71 90</a><a href="tel:+33680108672">Mobile · 06 80 10 86 72</a><a href="mailto:idetrez@orange.fr">Envoyer un e-mail</a><a href="mailto:idetrez@orange.fr?subject=Demande%20de%20tarifs">Demander nos tarifs</a><a href="https://www.google.com/maps/search/?api=1&amp;query=1%20rue%20des%20Laboureurs%2008140%20Bazeilles" target="_blank" rel="noopener">Itinéraire GPS</a><a href="#realisations">Nos réalisations</a><a href="site/">Site internet</a><button type="button" class="share-contact" id="detrez-share">Partager la carte digitale</button><p id="detrez-share-status" role="status"></p></dialog><script>
 document.getElementById('detrez-share').addEventListener('click',async()=>{const url=new URL('./',location.href).href;try{if(navigator.share){await navigator.share({title:'Laboratoire Detrez',url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);document.getElementById('detrez-share-status').textContent='Lien copié.';}else{document.getElementById('detrez-share-status').textContent=url;}}catch(e){if(e.name!=='AbortError')document.getElementById('detrez-share-status').textContent=url;}});
 </script>
 </body>
